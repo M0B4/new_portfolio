@@ -97,7 +97,7 @@ h3 {
 
 h1,
 h2,
-.footer-brand .logo-text,
+.logo-text,
 .section-numeral {
   filter: url("#rough");
 }
@@ -295,12 +295,6 @@ p {
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::before {
-    display: none;
   }
 }
 

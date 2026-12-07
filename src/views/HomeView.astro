@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import FieldGrid from "../components/FieldGrid.astro";
+import ClientWall from "../components/ClientWall.astro";
 import Header from "../components/Header.astro";
 import LogoRow from "../components/LogoRow.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
@@ -172,7 +172,7 @@ const structuredData = [
     </section>
 
     <!-- Client logos as a running black band between the hero and the work -->
-    <div id="clients" class="band logo-band">
+    <div class="band logo-band">
       <div class="container">
         <LogoRow stops={logoStops} lang={lang} />
       </div>
@@ -189,11 +189,11 @@ const structuredData = [
       </div>
     </section>
 
-    <!-- 2 · Fields / services on a black band -->
-    <section id="fields" class="section band fields-section" aria-labelledby="fields-title">
+    <!-- 2 · Clients: logo wall on a black band -->
+    <section id="clients" class="section band clients-section" aria-labelledby="clients-title">
       <div class="container">
-        <SectionHeading id="fields-title" number="2" kicker={ui.fieldsKicker} title={ui.fieldsTitle} text={ui.fieldsText} />
-        <FieldGrid categories={categories} projects={projects} lang={lang} />
+        <SectionHeading id="clients-title" number="2" kicker={ui.clientsKicker} title={ui.clientsTitle} text={ui.clientsText} />
+        <ClientWall stops={logoStops} lang={lang} />
       </div>
     </section>
 

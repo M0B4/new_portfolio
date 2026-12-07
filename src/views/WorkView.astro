@@ -1,9 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ClientWall from "../components/ClientWall.astro";
 import Header from "../components/Header.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
-import SectionHeading from "../components/SectionHeading.astro";
 import { OWNER_NAME } from "../data/site";
 import { getSiteContent, yearSpan } from "../lib/content";
 import { getAbsoluteImageUrl } from "../lib/images";
@@ -17,7 +15,6 @@ const { lang } = Astro.props;
 const ui = t(lang);
 const { projects, categories, clients } = await getSiteContent();
 const groups = clients.filter((group) => group.projects.length > 0);
-const logoStops = clients.filter((group) => group.projects.length > 0 || group.profile.logo);
 const origin = Astro.site ?? Astro.url.origin;
 const alternates = { de: workPath("de"), en: workPath("en") };
 // Newest first when browsing everything.
@@ -76,13 +73,6 @@ const structuredData = [
     <section class="section work-section" aria-label={ui.workPageTitle}>
       <div class="container">
         <ProjectGrid projects={sorted} categories={categories} clients={groups} lang={lang} filterable priorityFirst />
-      </div>
-    </section>
-
-    <section id="clients" class="section band clients-section" aria-labelledby="work-clients-title">
-      <div class="container">
-        <SectionHeading id="work-clients-title" number="★" kicker={ui.clientsKicker} title={ui.clientsTitle} text={ui.clientsText} />
-        <ClientWall stops={logoStops} lang={lang} />
       </div>
     </section>
   </main>

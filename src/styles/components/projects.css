@@ -82,40 +82,6 @@
   cursor: zoom-in;
 }
 
-.project-card-trigger:hover .card-image img,
-.project-card-trigger:focus-visible .card-image img {
-  transform: rotate(0deg) translateY(-4px);
-}
-
-.project-card-trigger:hover .card-title,
-.project-card-trigger:focus-visible .card-title {
-  color: var(--accent-text);
-}
-
-.card-zoom-badge {
-  position: absolute;
-  right: 0.65rem;
-  bottom: 0.65rem;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  color: var(--text);
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 160ms ease, transform 160ms ease;
-  pointer-events: none;
-}
-
-.project-card-trigger:hover .card-zoom-badge,
-.project-card-trigger:focus-visible .card-zoom-badge {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* A fixed 4:5 slot keeps the rows even; the work itself sits in it at its own proportions
    as a print with a white margin â€“ no dark letterbox behind it */
 .card-image {
@@ -137,7 +103,6 @@
   background-size: cover;
   box-shadow: var(--print-shadow);
   transform: rotate(var(--tilt, -1.6deg));
-  transition: transform 220ms ease;
 }
 
 /* Cut-out shirts hang on their own, without a print around them: a touch less lean reads more natural */

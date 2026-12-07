@@ -49,8 +49,8 @@ const loadContent = async (): Promise<SiteContent> => {
 
 let contentPromise: Promise<SiteContent> | undefined;
 
-/** Loads all site content once per build and shares it across pages. */
-export const getSiteContent = () => (contentPromise ??= loadContent());
+/** Loads all site content once per build and shares it across pages. In dev, always reload so Keystatic edits appear immediately. */
+export const getSiteContent = () => (import.meta.env.DEV ? loadContent() : (contentPromise ??= loadContent()));
 
 /** Categories that actually contain projects, in display order. */
 export const getActiveCategories = async () => {

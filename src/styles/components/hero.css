@@ -1,0 +1,220 @@
+/* ---------- Hero ---------- */
+
+.hero {
+  padding: calc(var(--nav-height) + clamp(2.5rem, 6vw, 5rem)) 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.hero-grid {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.hero-copy {
+  display: grid;
+  gap: 1.4rem;
+  justify-items: start;
+}
+
+.hero-title {
+  max-width: 17ch;
+  font-size: clamp(2rem, 4.1vw, 3.6rem);
+  line-height: 0.98;
+}
+
+.hero-text {
+  max-width: 480px;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.hero-figure {
+  position: relative;
+  isolation: isolate;
+  justify-self: end;
+  width: min(100%, 600px);
+}
+
+/* The hero work is a print taped to the wall: natural proportions, white margin, no backdrop */
+.hero-frame {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  transform: rotate(-1.5deg);
+}
+
+.hero-frame-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  transition: transform 200ms ease;
+}
+
+.hero-frame-trigger:hover,
+.hero-frame-trigger:focus-visible {
+  transform: rotate(-0.5deg) translateY(-3px);
+}
+
+.hero-image {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 68svh;
+  border: clamp(6px, 0.9vw, 10px) solid var(--print);
+  box-shadow: var(--print-shadow);
+}
+
+/* Cut-out artwork (shirt mockups) lies on the paper as it is: no margin, the shadow follows its outline */
+.hero-image.is-cutout {
+  position: relative;
+  border: 0;
+  box-shadow: none;
+  filter: var(--cutout-shadow);
+}
+
+/* Older flyers peeking out behind the hero work */
+.hero-stack {
+  position: absolute;
+  z-index: -1;
+  width: 44%;
+  height: auto;
+  border: 6px solid var(--print);
+  box-shadow: var(--print-shadow);
+  filter: grayscale(0.35) contrast(1.05);
+}
+
+.hero-stack.is-cutout {
+  border: 0;
+  box-shadow: none;
+  filter: grayscale(0.35) contrast(1.05) var(--cutout-shadow);
+}
+
+.hero-stack-1 {
+  top: -3%;
+  left: -12%;
+  transform: rotate(-8deg);
+}
+
+.hero-stack-2 {
+  right: -5%;
+  bottom: 10%;
+  transform: rotate(7deg);
+}
+
+.hero-figure figcaption {
+  margin-top: 1.6rem;
+  text-align: right;
+}
+
+/* ---------- Hero logo row ---------- */
+
+/* A black strip with torn paper edges top and bottom; the logos run through it in light ink */
+.logo-band {
+  padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.6vw, 2.25rem);
+}
+
+.logo-band::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: clamp(10px, 1.2vw, 16px);
+  background: var(--page);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24H240V13L229 9 218 15 205 8 194 14 182 7 171 16 158 10 146 15 133 8 122 14 110 9 97 17 85 10 74 15 61 7 50 13 38 9 26 16 13 10 0 14Z'/%3E%3C/svg%3E") 0 0 / 240px 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24H240V13L229 9 218 15 205 8 194 14 182 7 171 16 158 10 146 15 133 8 122 14 110 9 97 17 85 10 74 15 61 7 50 13 38 9 26 16 13 10 0 14Z'/%3E%3C/svg%3E") 0 0 / 240px 100% repeat-x;
+  pointer-events: none;
+}
+
+.hero:has(+ .logo-band) {
+  padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.logo-band + .selected-section {
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.logo-row {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* One line that runs endlessly: two identical lists side by side, shifted by one list width */
+.logo-row-viewport {
+  /* Positioned, so the visually hidden link labels are clipped too and can't widen the page */
+  position: relative;
+  overflow: hidden;
+  margin-inline: calc(var(--gutter) * -1);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+}
+
+.logo-row-track {
+  display: flex;
+  width: max-content;
+  animation: logo-run calc(var(--logo-count, 8) * 4s) linear infinite;
+}
+
+.logo-row-viewport:hover .logo-row-track,
+.logo-row-viewport:focus-within .logo-row-track {
+  animation-play-state: paused;
+}
+
+.logo-row-list {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  padding-inline-end: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+@keyframes logo-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Without motion the line simply scrolls sideways */
+@media (prefers-reduced-motion: reduce) {
+  .logo-row-viewport {
+    overflow-x: auto;
+    padding-inline: var(--gutter);
+    mask-image: none;
+  }
+
+  .logo-row-track {
+    animation: none;
+  }
+
+  .logo-row-list[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+.logo-row-img {
+  --logo-unit: clamp(46px, 4.6vw, 58px);
+  width: calc(var(--logo-unit) * var(--logo-scale, 2));
+  height: auto;
+  object-fit: contain;
+  filter: var(--logo-filter);
+  opacity: 0.92;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.logo-row-text {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.logo-row-link:hover .logo-row-img,
+.logo-row-link:focus-visible .logo-row-img {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+

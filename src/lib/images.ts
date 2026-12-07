@@ -36,6 +36,17 @@ export const getResponsiveImage = async (image: ImageMetadata, widths: number[],
   };
 };
 
+/** Large WebP rendition for the on-demand lightbox view. */
+export const getLightboxImage = async (image: ImageMetadata, maxWidth = 1600, quality = 84) => {
+  const width = Math.min(maxWidth, image.width);
+  const result = await getImage({ src: image, width, format: "webp", quality });
+  return {
+    src: result.src,
+    width,
+    height: Math.round((image.height / image.width) * width),
+  };
+};
+
 /** Absolute JPEG URL of a single large rendition – social platforms handle JPEG most reliably. */
 export const getAbsoluteImageUrl = async (image: ImageMetadata, origin: string | URL, width = 1200) => {
   const result = await getImage({ src: image, width: Math.min(width, image.width), format: "jpg" });

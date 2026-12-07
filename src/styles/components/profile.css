@@ -1,0 +1,58 @@
+/* ---------- Profile ---------- */
+
+.profile-layout {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.profile-portrait {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Photocopied portrait: hard black and white with a coarse raster, printed with a white margin */
+.halftone {
+  position: relative;
+  display: block;
+  border: clamp(6px, 0.9vw, 10px) solid var(--print);
+  box-shadow: var(--print-shadow);
+  transform: rotate(1deg);
+}
+
+.halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(14, 13, 12, 0.55) 0.8px, transparent 1.3px) 0 0 / 4px 4px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.profile-portrait img {
+  width: 100%;
+  height: auto;
+  max-height: 640px;
+  border-radius: var(--radius);
+  filter: grayscale(1) contrast(1.5) brightness(1.05);
+  object-fit: cover;
+  object-position: 58% 40%;
+}
+
+.profile-copy {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.profile-copy h2 {
+  max-width: 18ch;
+  font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+}
+
+.profile-copy p:not(.section-label) {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.3vw, 1.18rem);
+}
+

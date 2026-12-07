@@ -5,6 +5,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io https://plausible.io; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'self'; object-src 'none'
 
 # Astro puts a content hash in every file name here, so a changed file always gets a new URL.
 /_astro/*

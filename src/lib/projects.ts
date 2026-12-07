@@ -5,6 +5,7 @@ import type { ClientProfile } from "./clients";
 export type ProjectCategory = CollectionEntry<"projects">["data"]["category"];
 
 export type PortfolioProject = {
+  slug: string;
   title: string;
   titleEn?: string;
   shortTitle: string;
@@ -28,6 +29,7 @@ export const loadProjects = async (clients: ClientProfile[]): Promise<PortfolioP
       const clientProfile = clients.find((client) => client.slug === data.client);
       if (!clientProfile) throw new Error(`Projekt „${id}“: Kunde „${data.client}“ fehlt in src/content/clients.`);
       return {
+        slug: id,
         title: data.title,
         titleEn: data.titleEn,
         shortTitle: data.shortTitle ?? data.title,

@@ -18,10 +18,12 @@ export async function GET({ site }: { site?: URL }) {
       alternates: { de: workPath("de"), en: workPath("en") },
       priority: "0.9",
     },
-    ...clients.map((group) => ({
-      alternates: { de: clientPath("de", group.profile.slug), en: clientPath("en", group.profile.slug) },
-      priority: "0.8",
-    })),
+    ...clients
+      .filter((group) => group.projects.length > 0)
+      .map((group) => ({
+        alternates: { de: clientPath("de", group.profile.slug), en: clientPath("en", group.profile.slug) },
+        priority: "0.8",
+      })),
     ...categories.map((category) => ({
       alternates: { de: categoryPath("de", category.value), en: categoryPath("en", category.value) },
       priority: "0.7",

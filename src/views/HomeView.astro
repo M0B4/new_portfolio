@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ClientWall from "../components/ClientWall.astro";
+import FieldGrid from "../components/FieldGrid.astro";
 import Header from "../components/Header.astro";
 import LogoRow from "../components/LogoRow.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
@@ -9,8 +9,8 @@ import SectionHeading from "../components/SectionHeading.astro";
 import portrait from "../assets/header.jpg";
 import { OWNER_NAME, SITE_NAME } from "../data/site";
 import { getSiteContent } from "../lib/content";
-import { getAbsoluteImageUrl, getResponsiveImage } from "../lib/images";
-import { localizePath, pick, t, workPath, type Lang } from "../lib/i18n";
+import { getAbsoluteImageUrl, getLightboxImage, getResponsiveImage } from "../lib/images";
+import { categoryPath, clientPath, localizePath, pick, t, workPath, type Lang } from "../lib/i18n";
 import type { PortfolioProject } from "../lib/projects";
 
 type Props = {
@@ -28,9 +28,17 @@ const alternates = { de: localizePath("de"), en: localizePath("en") };
 
 // Hero work: first "Hervorheben" project, otherwise the top project of the first client.
 const heroProject = projects.find((project) => project.featured) ?? stops[0]?.projects[0];
-const heroImage = heroProject
-  ? await getResponsiveImage(heroProject.previewImage, [480, 720, 960, 1280], { quality: 78 })
-  : undefined;
+const [heroImage, heroFullImage] = heroProject
+  ? await Promise.all([
+      getResponsiveImage(heroProject.previewImage, [480, 720, 960, 1280], { quality: 78 }),
+      getLightboxImage(heroProject.previewImage),
+    ])
+  : [undefined, undefined];
+const heroCategoryLabel = heroProject
+  ? categories.find((category) => category.value === heroProject.category)?.label[lang] ?? heroProject.category
+  : "";
+const heroProjectTitle = heroProject ? pick(lang, heroProject.title, heroProject.titleEn) : "";
+const heroProjectSummary = heroProject ? pick(lang, heroProject.summary, heroProject.summaryEn) : "";
 
 // Three highlights: further "Hervorheben" projects, then one project from each of the next clients.
 const highlights: PortfolioProject[] = projects.filter((project) => project.featured && project !== heroProject);
@@ -96,7 +104,7 @@ const structuredData = [
     <!-- Hero: claim + one piece of work, client logos underneath -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy">
           <p class="section-label">{heroKicker}</p>
           <h1 id="hero-title" class="hero-title">{heroTitle}</h1>
           <p class="hero-text">{heroText}</p>
@@ -106,7 +114,7 @@ const structuredData = [
           </div>
         </div>
         {
-          heroImage && heroProject && (
+          heroImage && heroFullImage && heroProject && (
             <figure class="hero-figure">
               {stackImages.map((image, index) => (
                 <img
@@ -122,7 +130,25 @@ const structuredData = [
                   decoding="async"
                 />
               ))}
-              <span class:list={["hero-frame", heroImage.transparent ? "has-cutout" : "taped"]}>
+              <button
+                type="button"
+                class:list={["hero-frame", "hero-frame-trigger", heroImage.transparent ? "has-cutout" : "taped"]}
+                aria-label={ui.lightboxOpen(heroProjectTitle)}
+                data-lightbox-trigger
+                data-lightbox-slug={heroProject.slug}
+                data-lightbox-src={heroFullImage.src}
+                data-lightbox-width={heroFullImage.width}
+                data-lightbox-height={heroFullImage.height}
+                data-lightbox-transparent={String(heroImage.transparent)}
+                data-lightbox-alt={heroProject.alt}
+                data-lightbox-title={heroProjectTitle}
+                data-lightbox-summary={heroProjectSummary}
+                data-lightbox-year={heroProject.year}
+                data-lightbox-client-label={heroProject.clientProfile.label}
+                data-lightbox-client-href={clientPath(lang, heroProject.clientProfile.slug)}
+                data-lightbox-category-label={heroCategoryLabel}
+                data-lightbox-category-href={categoryPath(lang, heroProject.category)}
+              >
                 <img
                   class:list={["hero-image", { "is-cutout": heroImage.transparent }]}
                   src={heroImage.src}
@@ -134,9 +160,9 @@ const structuredData = [
                   fetchpriority="high"
                   decoding="async"
                 />
-              </span>
+              </button>
               <figcaption class="spec">
-                {pick(lang, heroProject.title, heroProject.titleEn)}
+                {heroProjectTitle}
                 / {heroProject.clientProfile.label} / {heroProject.year}
               </figcaption>
             </figure>
@@ -146,7 +172,7 @@ const structuredData = [
     </section>
 
     <!-- Client logos as a running black band between the hero and the work -->
-    <div class="band logo-band">
+    <div id="clients" class="band logo-band">
       <div class="container">
         <LogoRow stops={logoStops} lang={lang} />
       </div>
@@ -163,11 +189,11 @@ const structuredData = [
       </div>
     </section>
 
-    <!-- 2 · Clients: logo wall on a black band -->
-    <section id="clients" class="section band clients-section" aria-labelledby="clients-title">
+    <!-- 2 · Fields / services on a black band -->
+    <section id="fields" class="section band fields-section" aria-labelledby="fields-title">
       <div class="container">
-        <SectionHeading id="clients-title" number="2" kicker={ui.clientsKicker} title={ui.clientsTitle} text={ui.clientsText} />
-        <ClientWall stops={logoStops} lang={lang} />
+        <SectionHeading id="fields-title" number="2" kicker={ui.fieldsKicker} title={ui.fieldsTitle} text={ui.fieldsText} />
+        <FieldGrid categories={categories} projects={projects} lang={lang} />
       </div>
     </section>
 

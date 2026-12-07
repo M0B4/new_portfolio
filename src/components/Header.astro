@@ -27,7 +27,7 @@ const onWorkPage = normalizedPath === workHref;
       <li><a href={workHref} aria-current={onWorkPage ? "page" : undefined}>{ui.navWork}</a></li>
       <li><a href={sectionHref("#clients")} data-section="clients">{ui.navClients}</a></li>
       <li><a href={sectionHref("#about")} data-section="about">{ui.navAbout}</a></li>
-      <li><a href={sectionHref("#contact")} data-section="contact">{ui.navContact}</a></li>
+      <li><a href="#contact" data-section="contact">{ui.navContact}</a></li>
     </ul>
     <div class="nav-actions">
       <a class="nav-toggle" href={languageHref} hreflang={otherLang} lang={otherLang}>
@@ -79,17 +79,23 @@ const onWorkPage = normalizedPath === workHref;
     .filter((section): section is HTMLElement => Boolean(section));
 
   if (sections.length > 0 && "IntersectionObserver" in window) {
+    const visible = new Set<string>();
+    const sync = () => {
+      const current = sections.find((section) => visible.has(section.id))?.id;
+      links.forEach((link) => {
+        if (current && link.dataset.section === current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          links.forEach((link) => {
-            if (link.dataset.section === entry.target.id) link.setAttribute("aria-current", "true");
-            else link.removeAttribute("aria-current");
-          });
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
         });
+        sync();
       },
-      { rootMargin: "-45% 0px -50% 0px" },
+      { rootMargin: "-35% 0px -50% 0px" },
     );
     sections.forEach((section) => observer.observe(section));
   }

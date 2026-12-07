@@ -1,0 +1,280 @@
+/* ---------- Breakpoints ---------- */
+
+@media (min-width: 521px) {
+  .work-grid-trio,
+  .work-grid-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones and small tablets: the three highlights become a row of flyers you swipe through sideways */
+@media (max-width: 819px) {
+  .work-grid.work-grid-trio {
+    /* Positioned, so absolutely placed bits inside the cards are clipped by the row and can't widen the page */
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0.75rem var(--gutter) 1.25rem;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .work-grid.work-grid-trio::-webkit-scrollbar {
+    display: none;
+  }
+
+  .work-grid.work-grid-trio .project-card {
+    flex: 0 0 min(78%, 340px);
+    scroll-snap-align: start;
+    /* The scroll-driven reveal would watch the sideways scroller, so the flyers are simply there */
+    animation: none;
+  }
+}
+
+@media (min-width: 820px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .section-heading-split .section-heading-text {
+    grid-column: 2;
+  }
+
+  .work-grid-trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .profile-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  .contact-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-message,
+  .form-privacy,
+  .contact-actions {
+    grid-column: 1 / -1;
+  }
+
+  .client-hero-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .client-hero-logo-wrap {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 1100px) {
+  .work-grid-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .hamburger {
+    display: grid;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .nav-links {
+    position: fixed;
+    inset: var(--nav-height) 0 auto;
+    display: grid;
+    min-height: calc(100dvh - var(--nav-height));
+    place-content: center;
+    gap: 0.5rem;
+    background: var(--bg);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 180ms ease, visibility 180ms ease;
+  }
+
+  .nav-links.active {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .nav-links a {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+    font-stretch: 125%;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-figure {
+    justify-self: stretch;
+  }
+
+  .hero-stack {
+    width: 40%;
+  }
+
+  .hero-stack-1 {
+    left: -4%;
+  }
+
+  .hero-stack-2 {
+    right: 1%;
+  }
+
+  .hero-image {
+    max-height: 56svh;
+  }
+
+  .section-numeral {
+    font-size: 3.2rem;
+  }
+
+  .grid-filter-label {
+    flex-basis: 100%;
+  }
+
+}
+
+@media (max-width: 520px) {
+  .tour-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .tour-nav-next {
+    grid-column: 1;
+  }
+
+  .footer-host {
+    display: none;
+  }
+}
+
+/* Phones: always two stickers side by side, each filling its column */
+@media (max-width: 640px) {
+  .client-wall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 1.1rem 0.75rem;
+  }
+
+  .client-wall .client-tile {
+    width: 100%;
+    padding: 0.9rem 0.85rem;
+  }
+
+  .client-wall .client-tile[data-shape="block"] {
+    width: min(100%, 8rem);
+    margin-inline: auto;
+    padding: 0.7rem;
+  }
+
+  .client-wall .client-tile-logo,
+  .client-wall .client-tile[data-shape="block"] .client-tile-logo {
+    width: 100%;
+    max-width: none;
+    max-height: 4.5rem;
+  }
+
+  .client-wall li:nth-child(odd) {
+    translate: 0 0.4rem;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* Gentle parallax of the hero work */
+    .hero-image {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
+  }
+}
+
+@keyframes hero-drift {
+  to {
+    transform: translateY(-5%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .filter-button,
+  .nav-toggle,
+  .client-tile {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  :root,
+  .band {
+    --bg: #fff;
+    --text: #000;
+    --muted: #333;
+    --quiet: #555;
+    --line: #ccc;
+    --logo-filter: grayscale(1) invert(1);
+  }
+
+  body::before,
+  body::after,
+  .band::before,
+  .navbar,
+  .skip-link,
+  .contact-form,
+  .backstage-pass,
+  .grid-filters,
+  .hero-actions,
+  .section-cta,
+  .tour-nav {
+    display: none !important;
+  }
+
+  .hero,
+  .page-hero,
+  .client-hero,
+  .legal-page {
+    padding-top: 1rem;
+  }
+
+  .project-card,
+  .client-tile {
+    break-inside: avoid;
+  }
+
+  .section {
+    padding-block: 1rem;
+  }
+}

@@ -2,7 +2,7 @@
 import SocialIcon from "./SocialIcon.astro";
 import { formspreeEndpoint, legal, SITE_HOST } from "../data/site";
 import { getActiveCategories, getSiteContent } from "../lib/content";
-import { legalPath, localizePath, t, type Lang } from "../lib/i18n";
+import { legalPath, t, type Lang } from "../lib/i18n";
 
 type Props = {
   lang: Lang;
@@ -120,7 +120,7 @@ const messages = {
   <div class="container footer-meta">
     <span class="footer-brand"><span class="logo-text">Moritz Barz</span> <span class="spec footer-host">{SITE_HOST}</span></span>
     <nav aria-label={ui.footerNav}>
-      <a href={`${localizePath(lang)}#contact`}>{ui.navContact}</a>
+      <a href="#contact">{ui.navContact}</a>
       <a href={legalPath("impressum")} hreflang="de">{ui.imprint}</a>
       <a href={legalPath("datenschutz")} hreflang="de">{ui.privacy}</a>
       <a href="#top" class="back-to-top">
@@ -179,6 +179,11 @@ const messages = {
         });
         if (response.ok) {
           form.reset();
+          fields.forEach((field) => {
+            field.removeAttribute("aria-invalid");
+            const error = document.getElementById(`${field.id}-error`);
+            if (error) error.textContent = "";
+          });
           status.textContent = messages.ok;
         } else {
           status.textContent = messages.bad;

@@ -1,0 +1,198 @@
+/* ---------- Sub pages (all work, client, category) ---------- */
+
+.page-hero,
+.client-hero {
+  border-bottom: 1px solid var(--line);
+  padding: calc(var(--nav-height) + clamp(2.5rem, 6vw, 4.5rem)) 0 clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.page-hero-inner,
+.client-hero-inner {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.page-title {
+  font-size: clamp(2.2rem, 5.6vw, 4.6rem);
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.page-intro {
+  max-width: 640px;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+
+.client-hero-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.client-hero-copy {
+  display: grid;
+  gap: 1.1rem;
+}
+
+/* The client's logo on an ink patch, like a printed label */
+.client-hero-logo-wrap {
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  width: min(100%, 360px);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  background: var(--ink);
+  padding: 2rem;
+}
+
+.client-hero-logo {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 140px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.6);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 0.4rem;
+  color: var(--quiet);
+}
+
+.breadcrumb a {
+  text-underline-offset: 3px;
+}
+
+.breadcrumb a:hover,
+.breadcrumb a:focus-visible {
+  color: var(--accent-text);
+}
+
+.client-work-section,
+.work-section {
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.client-empty-note {
+  max-width: 34rem;
+  border-left: 3px solid var(--gold);
+  color: var(--muted);
+  padding-left: 0.85rem;
+}
+
+.related-section {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.related-title {
+  margin-bottom: 1rem;
+}
+
+.pill-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pill-links a:hover,
+.pill-links a:focus-visible {
+  border-color: var(--gold);
+  color: var(--accent-text);
+}
+
+.tour-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2.5rem, 5vw, 3.5rem) var(--section-space);
+}
+
+.tour-nav-link {
+  display: grid;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+.tour-nav-next {
+  grid-column: 2;
+  justify-items: end;
+  text-align: right;
+}
+
+.tour-nav-name {
+  font-size: clamp(1.3rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  transition: color 160ms ease;
+}
+
+.tour-nav-link:hover .tour-nav-name,
+.tour-nav-link:focus-visible .tour-nav-name {
+  color: var(--accent-text);
+}
+
+/* ---------- Legal & 404 ---------- */
+
+.legal-page {
+  min-height: 100vh;
+  padding-top: var(--nav-height);
+}
+
+.legal-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.legal-content {
+  max-width: 760px;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.legal-content h1 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+}
+
+.legal-content h2 {
+  margin-top: 1.75rem;
+  font-size: 1.35rem;
+}
+
+.legal-content p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.not-found .btn {
+  margin-top: 0.75rem;
+}
+

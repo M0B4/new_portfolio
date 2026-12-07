@@ -8,6 +8,7 @@ import monoFont from "@fontsource/special-elite/files/special-elite-latin-400-no
 import sansFont from "@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url";
 import portrait from "../assets/header.jpg";
 import Footer from "../components/Footer.astro";
+import ProjectLightbox from "../components/ProjectLightbox.astro";
 import { plausibleDomain, SITE_NAME, OWNER_NAME } from "../data/site";
 import { getSiteContent } from "../lib/content";
 import { getAbsoluteImageUrl } from "../lib/images";
@@ -70,6 +71,7 @@ const settingsCss = `:root{--texture-opacity:${textureOpacity};}`;
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <meta name="color-scheme" content="light dark" />
     <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#f2ede3" />
     <script is:inline>
       (() => {
         let theme;
@@ -79,6 +81,8 @@ const settingsCss = `:root{--texture-opacity:${textureOpacity};}`;
         // Paper is the default look; dark mode only when chosen via the toggle.
         if (theme !== "light" && theme !== "dark") theme = "light";
         document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0e0d0c" : "#f2ede3");
       })();
     </script>
     {
@@ -89,7 +93,6 @@ const settingsCss = `:root{--texture-opacity:${textureOpacity};}`;
     <link rel="canonical" href={canonical} />
     {alternateLinks.map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
     {defaultAlternate && <link rel="alternate" hreflang="x-default" href={defaultAlternate.href} />}
-    <meta name="theme-color" content="#f2ede3" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content={ogLocale[lang]} />
@@ -148,14 +151,17 @@ const settingsCss = `:root{--texture-opacity:${textureOpacity};}`;
     </svg>
     <a href="#main" class="skip-link">{ui.skip}</a>
     <slot />
+    <ProjectLightbox lang={lang} />
     <Footer lang={lang} />
     <script>
       const root = document.documentElement;
 
       // Theme toggle
       const themeButtons = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
+      const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
       const applyTheme = (theme: string) => {
         root.dataset.theme = theme;
+        if (themeColorMeta) themeColorMeta.content = theme === "dark" ? "#0e0d0c" : "#f2ede3";
         try {
           localStorage.setItem("theme", theme);
         } catch {}

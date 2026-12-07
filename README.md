@@ -32,6 +32,7 @@ npm run favicons   # Icons aus public/favicon.svg neu erzeugen
 | Deutsch | Englisch |
 | --- | --- |
 | `/` | `/en/` |
+| `/arbeiten/` | `/en/work/` |
 | `/kunden/<slug>/` | `/en/clients/<slug>/` |
 | `/kategorien/<kategorie>/` | `/en/categories/<kategorie>/` |
 | `/impressum/`, `/datenschutz/` | – (nur Deutsch) |

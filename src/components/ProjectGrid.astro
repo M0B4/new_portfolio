@@ -98,7 +98,10 @@ const sizes =
       ))
     }
   </div>
-  <p class="grid-empty" role="status" hidden>{ui.filterEmpty}</p>
+  <div class="grid-empty" role="status" hidden>
+    <p>{ui.filterEmpty}</p>
+    <button type="button" class="filter-button" data-filter-reset>{ui.filterReset}</button>
+  </div>
 </div>
 
 <script>
@@ -126,17 +129,54 @@ const sizes =
       );
     };
 
+    const syncUrl = () => {
+      if (groups.length === 0) return;
+      const url = new URL(window.location.href);
+      groups.forEach((group) => {
+        const name = group.dataset.filterGroup!;
+        const value = active[name];
+        if (value && value !== "all") url.searchParams.set(name, value);
+        else url.searchParams.delete(name);
+      });
+      history.replaceState(null, "", url);
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    let hasInitialFilter = false;
+
     groups.forEach((group) => {
       const name = group.dataset.filterGroup!;
-      active[name] = "all";
       const buttons = [...group.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+      const fromUrl = params.get(name);
+      const validInitial = fromUrl && buttons.some((b) => b.dataset.filter === fromUrl) ? fromUrl : "all";
+      active[name] = validInitial;
+      if (validInitial !== "all") {
+        hasInitialFilter = true;
+        buttons.forEach((other) => other.setAttribute("aria-pressed", String(other.dataset.filter === validInitial)));
+      }
       buttons.forEach((button) =>
         button.addEventListener("click", () => {
           active[name] = button.dataset.filter ?? "all";
           buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
           apply();
+          syncUrl();
         }),
       );
     });
+
+    const resetBtn = grid.querySelector<HTMLButtonElement>("[data-filter-reset]");
+    resetBtn?.addEventListener("click", () => {
+      groups.forEach((group) => {
+        const name = group.dataset.filterGroup!;
+        active[name] = "all";
+        group
+          .querySelectorAll<HTMLButtonElement>("[data-filter]")
+          .forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.filter === "all")));
+      });
+      apply();
+      syncUrl();
+    });
+
+    if (hasInitialFilter) apply();
   });
 </script>

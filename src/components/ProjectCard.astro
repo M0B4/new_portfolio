@@ -1,6 +1,6 @@
 ---
-import { getResponsiveImage } from "../lib/images";
-import { pick, type Lang } from "../lib/i18n";
+import { getLightboxImage, getResponsiveImage } from "../lib/images";
+import { categoryPath, clientPath, pick, t, type Lang } from "../lib/i18n";
 import type { PortfolioProject } from "../lib/projects";
 
 type Props = {
@@ -24,15 +24,43 @@ const {
   sizes = "(min-width: 820px) 33vw, 50vw",
   tilt,
 } = Astro.props;
-const image = await getResponsiveImage(project.previewImage, [400, 560, 640, 720, 960, 1280], { quality: 72 });
+const ui = t(lang);
+const [image, fullImage] = await Promise.all([
+  getResponsiveImage(project.previewImage, [400, 560, 640, 720, 960, 1280], { quality: 72 }),
+  getLightboxImage(project.previewImage),
+]);
+const fullTitle = pick(lang, project.title, project.titleEn);
 const shortTitle = pick(lang, project.shortTitle, project.shortTitleEn);
 const summary = pick(lang, project.summary, project.summaryEn);
 const meta = [project.clientProfile.label, categoryLabel, project.year].filter(Boolean).join(" / ");
-
 ---
 
-<article class="project-card" style={`--tilt: ${tilt.toFixed(2)}deg`} data-tilt={tilt.toFixed(2)} data-category={project.category} data-client={project.clientProfile.slug}>
-  <div class="project-card-body">
+<article
+  class="project-card"
+  style={`--tilt: ${tilt.toFixed(2)}deg`}
+  data-tilt={tilt.toFixed(2)}
+  data-category={project.category}
+  data-client={project.clientProfile.slug}
+>
+  <button
+    type="button"
+    class="project-card-body project-card-trigger"
+    aria-label={ui.lightboxOpen(fullTitle)}
+    data-lightbox-trigger
+    data-lightbox-slug={project.slug}
+    data-lightbox-src={fullImage.src}
+    data-lightbox-width={fullImage.width}
+    data-lightbox-height={fullImage.height}
+    data-lightbox-transparent={String(image.transparent)}
+    data-lightbox-alt={project.alt}
+    data-lightbox-title={fullTitle}
+    data-lightbox-summary={summary}
+    data-lightbox-year={project.year}
+    data-lightbox-client-label={project.clientProfile.label}
+    data-lightbox-client-href={clientPath(lang, project.clientProfile.slug)}
+    data-lightbox-category-label={categoryLabel}
+    data-lightbox-category-href={categoryPath(lang, project.category)}
+  >
     <span class:list={["card-image", { "has-cutout": image.transparent }]}>
       <img
         class={image.transparent ? "is-cutout" : undefined}
@@ -46,11 +74,17 @@ const meta = [project.clientProfile.label, categoryLabel, project.year].filter(B
         fetchpriority={priority ? "high" : "auto"}
         decoding="async"
       />
+      <span class="card-zoom-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+        </svg>
+      </span>
     </span>
     <span class="card-info">
       <span class="spec card-meta">{meta}</span>
       <span class="card-title">{shortTitle}</span>
       {summary && <span class="card-summary">{summary}</span>}
     </span>
-  </div>
+  </button>
 </article>

@@ -1,0 +1,201 @@
+/* ---------- Work grid & cards ---------- */
+
+.grid-filters {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.grid-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.grid-filter-label {
+  min-width: 6.5rem;
+}
+
+.filter-button {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.35rem 0.95rem;
+}
+
+.filter-button[aria-pressed="true"] {
+  border-color: var(--btn-bg);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.filter-button:hover:not([aria-pressed="true"]) {
+  border-color: var(--gold);
+}
+
+.filter-count {
+  margin-left: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.78em;
+  font-weight: 500;
+}
+
+.grid-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--muted);
+}
+
+.grid-empty[hidden] {
+  display: none;
+}
+
+.work-grid {
+  display: grid;
+  gap: clamp(2rem, 3.5vw, 3rem) clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.project-card {
+  min-width: 0;
+}
+
+.project-card-body {
+  display: grid;
+  gap: 1rem;
+}
+
+.project-card-trigger {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.project-card-trigger:hover .card-image img,
+.project-card-trigger:focus-visible .card-image img {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.project-card-trigger:hover .card-title,
+.project-card-trigger:focus-visible .card-title {
+  color: var(--accent-text);
+}
+
+.card-zoom-badge {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  pointer-events: none;
+}
+
+.project-card-trigger:hover .card-zoom-badge,
+.project-card-trigger:focus-visible .card-zoom-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* A fixed 4:5 slot keeps the rows even; the work itself sits in it at its own proportions
+   as a print with a white margin â€“ no dark letterbox behind it */
+.card-image {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+}
+
+.card-image img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  border: clamp(5px, 0.7vw, 8px) solid var(--print);
+  background-color: var(--print);
+  background-size: cover;
+  box-shadow: var(--print-shadow);
+  transform: rotate(var(--tilt, -1.6deg));
+  transition: transform 220ms ease;
+}
+
+/* Cut-out shirts hang on their own, without a print around them: a touch less lean reads more natural */
+.card-image img.is-cutout {
+  transform: rotate(calc(var(--tilt, -1.6deg) * 0.75));
+}
+
+/* Cut-out artwork: no print margin, the shadow follows the outline of the shirt */
+.card-image img.is-cutout {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  filter: var(--cutout-shadow);
+}
+
+/* A halftone dot screen printed on the wall behind the cut-out, like on a copied flyer */
+.card-image.has-cutout::before,
+.hero-frame.has-cutout::before {
+  content: "";
+  position: absolute;
+  inset: 8% 4%;
+  background: var(--halftone-dots);
+  -webkit-mask: radial-gradient(closest-side, #000 25%, transparent);
+  mask: radial-gradient(closest-side, #000 35%, transparent);
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+.card-image.has-cutout::before {
+  inset: 10% 0;
+}
+
+.card-info {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.card-title {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.card-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.section-cta {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  text-align: center;
+}
+

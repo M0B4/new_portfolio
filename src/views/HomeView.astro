@@ -51,7 +51,7 @@ const selected = highlights.slice(0, 3);
 
 // Two more works pasted behind the hero work (prefer curated stack slugs, fallback to posters first).
 const stackCandidates = projects.filter((project) => project !== heroProject && !selected.includes(project));
-const preferredStackSlugs = ["metal-im-dorf-ugly-earthlings", "wacken-2026-one-crowd"];
+const preferredStackSlugs = ["metal-im-dorf-ugly-earthlings", "headbangers-night-2027"];
 const preferredStack = preferredStackSlugs
   .map((slug) => stackCandidates.find((project) => project.id === slug))
   .filter((project): project is PortfolioProject => Boolean(project));

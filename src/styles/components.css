@@ -8,3 +8,10 @@
 @import "./components/pages.css";
 @import "./components/lightbox.css";
 @import "./components/responsive.css";
+
+/* Full-bleed posters fill the 4:5 slot completely; scale down slightly to balance visually with cut-outs */
+.project-card[data-category="poster"] .card-image:not(.has-cutout) img {
+  max-width: 86%;
+  max-height: 86%;
+}
+

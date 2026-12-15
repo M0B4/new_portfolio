@@ -15,7 +15,5 @@ export const legal = {
   vatId: "",
 };
 
-export const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/meeronwg";
-
 /** Optional, cookieless analytics. Set PUBLIC_PLAUSIBLE_DOMAIN (e.g. mbarz.de) to enable. */
 export const plausibleDomain: string = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || "";

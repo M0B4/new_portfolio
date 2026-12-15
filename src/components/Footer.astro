@@ -1,8 +1,8 @@
 ---
 import SocialIcon from "./SocialIcon.astro";
-import { formspreeEndpoint, legal, SITE_HOST } from "../data/site";
-import { getActiveCategories, getSiteContent } from "../lib/content";
-import { legalPath, t, type Lang } from "../lib/i18n";
+import { legal, SITE_HOST } from "../data/site";
+import { getSiteContent } from "../lib/content";
+import { legalPath, localizePath, t, type Lang } from "../lib/i18n";
 
 type Props = {
   lang: Lang;
@@ -12,15 +12,10 @@ const { lang } = Astro.props;
 const ui = t(lang);
 const { settings } = await getSiteContent();
 const { socialLinks } = settings;
-const categories = await getActiveCategories();
-const messages = {
-  sending: ui.formSending,
-  ok: ui.formOk,
-  bad: ui.formBad,
-  invalid: ui.formInvalid,
-  required: ui.formRequired,
-  email: ui.formEmailInvalid,
-};
+const mailSubject = encodeURIComponent(
+  lang === "en" ? `Project inquiry via ${SITE_HOST}` : `Projektanfrage über ${SITE_HOST}`,
+);
+const mailtoHref = `mailto:${legal.email}?subject=${mailSubject}`;
 ---
 
 <footer id="contact" class="contact-footer band">
@@ -72,55 +67,25 @@ const messages = {
         <span class="pass-title">{ui.passTitle}</span>
         <span class="pass-access">{ui.passAccess}</span>
       </div>
-      <form
-        id="contact-form"
-        class="contact-form"
-        name="contact"
-        method="POST"
-        action={formspreeEndpoint}
-        novalidate
-        data-messages={JSON.stringify(messages)}
-      >
-        <div class="form-field">
-          <label for="footer-name">{ui.formName}</label>
-          <input id="footer-name" name="name" type="text" autocomplete="name" required aria-describedby="footer-name-error" />
-          <p class="field-error" id="footer-name-error"></p>
-        </div>
-        <div class="form-field">
-          <label for="footer-email">{ui.formEmail}</label>
-          <input id="footer-email" name="email" type="email" autocomplete="email" required aria-describedby="footer-email-error" />
-          <p class="field-error" id="footer-email-error"></p>
-        </div>
-        <div class="form-field">
-          <label for="footer-type">{ui.formType}</label>
-          <select id="footer-type" name="projectType">
-            <option value="">{ui.formTypeChoose}</option>
-            {categories.map((category) => <option value={category.label.de}>{category.label[lang]}</option>)}
-            <option value="Sonstiges">{ui.formTypeOther}</option>
-          </select>
-        </div>
+      <div class="contact-form">
         <div class="form-field contact-message">
-          <label for="footer-message">{ui.formMessage}</label>
-          <textarea id="footer-message" name="message" rows="4" required aria-describedby="footer-message-error"></textarea>
-          <p class="field-error" id="footer-message-error"></p>
+          <span class="spec">{ui.emailLabel}</span>
+          <a href={mailtoHref} class="btn" style="width: fit-content; margin-top: 0.5rem;">
+            {legal.email}
+          </a>
         </div>
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden-field" aria-hidden="true" />
-        <input type="hidden" name="_subject" value={`Neue Projektanfrage über ${SITE_HOST}`} />
-        <input type="hidden" name="language" value={lang} />
         <p class="form-privacy">
-          {ui.formPrivacy} <a href={legalPath("datenschutz")}>{ui.privacy}</a>.
+          {lang === "en"
+            ? "Opens your default email client directly — no third-party form service."
+            : "Öffnet direkt dein Standard-E-Mail-Programm – ohne Drittanbieter."}
         </p>
-        <div class="contact-actions">
-          <button type="submit" class="btn">{ui.formSend}</button>
-          <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
-        </div>
-      </form>
+      </div>
     </div>
   </div>
   <div class="container footer-meta">
     <span class="footer-brand"><span class="logo-text">Moritz Barz</span> <span class="spec footer-host">{SITE_HOST}</span></span>
     <nav aria-label={ui.footerNav}>
-      <a href="#contact">{ui.navContact}</a>
+      <a href={`${localizePath(lang)}#contact`}>{ui.navContact}</a>
       <a href={legalPath("impressum")} hreflang="de">{ui.imprint}</a>
       <a href={legalPath("datenschutz")} hreflang="de">{ui.privacy}</a>
       <a href="#top" class="back-to-top">
@@ -132,66 +97,3 @@ const messages = {
     </nav>
   </div>
 </footer>
-
-<script>
-  const form = document.querySelector<HTMLFormElement>("#contact-form");
-
-  if (form) {
-    const status = form.querySelector<HTMLElement>("#contact-form-status")!;
-    const submit = form.querySelector<HTMLButtonElement>("[type=submit]");
-    const messages = JSON.parse(form.dataset.messages ?? "{}") as Record<string, string>;
-    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required], textarea[required]")];
-
-    const validate = (field: HTMLInputElement | HTMLTextAreaElement) => {
-      const error = document.getElementById(`${field.id}-error`);
-      const message = field.validity.valueMissing
-        ? messages.required
-        : field.validity.typeMismatch
-          ? messages.email
-          : "";
-      field.setAttribute("aria-invalid", String(Boolean(message)));
-      if (error) error.textContent = message;
-      return !message;
-    };
-
-    fields.forEach((field) =>
-      field.addEventListener("blur", () => {
-        if (field.value || field.getAttribute("aria-invalid") === "true") validate(field);
-      }),
-    );
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const invalid = fields.filter((field) => !validate(field));
-      if (invalid.length > 0) {
-        status.textContent = messages.invalid;
-        invalid[0].focus();
-        return;
-      }
-
-      if (submit) submit.disabled = true;
-      status.textContent = messages.sending;
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: new FormData(form),
-        });
-        if (response.ok) {
-          form.reset();
-          fields.forEach((field) => {
-            field.removeAttribute("aria-invalid");
-            const error = document.getElementById(`${field.id}-error`);
-            if (error) error.textContent = "";
-          });
-          status.textContent = messages.ok;
-        } else {
-          status.textContent = messages.bad;
-        }
-      } catch {
-        status.textContent = messages.bad;
-      }
-      if (submit) submit.disabled = false;
-    });
-  }
-</script>

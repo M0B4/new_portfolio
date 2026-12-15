@@ -49,12 +49,17 @@ for (const stop of stops) {
 }
 const selected = highlights.slice(0, 3);
 
-// Two more flyers pasted behind the hero work, like posters stacked on a pillar (posters first).
+// Two more works pasted behind the hero work (prefer curated stack slugs, fallback to posters first).
 const stackCandidates = projects.filter((project) => project !== heroProject && !selected.includes(project));
-const stackProjects = [
-  ...stackCandidates.filter((project) => project.category === "poster"),
-  ...stackCandidates.filter((project) => project.category !== "poster"),
-].slice(0, 2);
+const preferredStackSlugs = ["metal-im-dorf-ugly-earthlings", "wacken-2026-one-crowd"];
+const preferredStack = preferredStackSlugs
+  .map((slug) => stackCandidates.find((project) => project.id === slug))
+  .filter((project): project is PortfolioProject => Boolean(project));
+const fallbackStack = [
+  ...stackCandidates.filter((project) => project.category === "poster" && !preferredStack.includes(project)),
+  ...stackCandidates.filter((project) => project.category !== "poster" && !preferredStack.includes(project)),
+];
+const stackProjects = [...preferredStack, ...fallbackStack].slice(0, 2);
 const stackImages = await Promise.all(
   stackProjects.map((project) => getResponsiveImage(project.previewImage, [320, 480], { quality: 70 })),
 );

@@ -1,30 +1,26 @@
 poster:
   title: Poster
-  titleEn: Posters
-  intro: Plakative Motive für Bühne, Club und Festival – auf Fernwirkung und klare Lesbarkeit gebaut.
-  introEn: Bold visuals for stages, clubs and festivals – built to read fast from across the street.
+  intro: Plakative Motive für Bühne, Club und Festival.
+  introEn: Bold visuals for stages, clubs and festivals.
   order: 10
 clothing:
   title: Shirts
-  titleEn: Shirts & Merch
-  intro: Shirts und Merch, die als Motiv knallen und im Siebdruck auf Stoff genauso überzeugen.
-  introEn: Shirts and merch that hit hard as artwork and hold up in screen print on fabric.
+  intro: Merchandise, der als Motiv und Produkt funktioniert.
+  introEn: Merchandise that works as both artwork and product.
   order: 20
 event:
   title: Eventdesign
-  titleEn: Event Design
-  intro: Festivalbändchen, Bühnen-Visuals und Eventgrafik mit klarer Struktur und Szene-Energie.
-  introEn: Festival wristbands, stage visuals and event graphics with clear hierarchy and raw scene energy.
+  intro: Auftritte mit klarer Hierarchie und Szene-Energie.
+  introEn: Event visuals with clear hierarchy and scene energy.
   order: 30
 3d-print:
-  title: 3D-Druck
-  titleEn: 3D Printing
-  intro: Funktionale Bauteile und Ausrüstungs-Helfer, konstruiert für echte Beanspruchung statt fürs Regal.
-  introEn: Functional parts and gear accessories, designed for real-world use rather than the shelf.
+  title: 3D-Print
+  intro: Funktionale Objekte für echte Nutzung.
+  introEn: Functional objects for real use.
   order: 40
 various:
-  title: Objekte
-  titleEn: Objects
-  intro: Sonderformate wie Feuerzeuge, Sammlerstücke und Spezial-Auflagen zwischen Grafik und Produkt.
-  introEn: Special formats like lighters, collectibles and limited editions between graphics and physical product.
+  title: Print & Objekte
+  titleEn: Print & Objects
+  intro: Kalender, Packaging, Booklets und Sonderformate zwischen Grafik und Objekt.
+  introEn: Calendars, packaging, booklets and special formats between print and object.
   order: 50

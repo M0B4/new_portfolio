@@ -1,7 +1,7 @@
 ---
 import SocialIcon from "./SocialIcon.astro";
 import { legal, SITE_HOST } from "../data/site";
-import { getSiteContent } from "../lib/content";
+import { getActiveCategories, getSiteContent } from "../lib/content";
 import { legalPath, localizePath, t, type Lang } from "../lib/i18n";
 
 type Props = {
@@ -12,10 +12,17 @@ const { lang } = Astro.props;
 const ui = t(lang);
 const { settings } = await getSiteContent();
 const { socialLinks } = settings;
-const mailSubject = encodeURIComponent(
-  lang === "en" ? `Project inquiry via ${SITE_HOST}` : `Projektanfrage über ${SITE_HOST}`,
-);
-const mailtoHref = `mailto:${legal.email}?subject=${mailSubject}`;
+const categories = await getActiveCategories();
+const messages = {
+  opened:
+    lang === "en"
+      ? "Email draft opened in your mail client."
+      : "E-Mail-Vorlage wurde in deinem E-Mail-Programm geöffnet.",
+  invalid: ui.formInvalid,
+  required: ui.formRequired,
+  email: ui.formEmailInvalid,
+  subjectPrefix: lang === "en" ? `Project inquiry via ${SITE_HOST}` : `Projektanfrage über ${SITE_HOST}`,
+};
 ---
 
 <footer id="contact" class="contact-footer band">
@@ -67,19 +74,47 @@ const mailtoHref = `mailto:${legal.email}?subject=${mailSubject}`;
         <span class="pass-title">{ui.passTitle}</span>
         <span class="pass-access">{ui.passAccess}</span>
       </div>
-      <div class="contact-form">
+      <form
+        id="contact-form"
+        class="contact-form"
+        name="contact"
+        novalidate
+        data-email={legal.email}
+        data-messages={JSON.stringify(messages)}
+      >
+        <div class="form-field">
+          <label for="footer-name">{ui.formName}</label>
+          <input id="footer-name" name="name" type="text" autocomplete="name" required aria-describedby="footer-name-error" />
+          <p class="field-error" id="footer-name-error"></p>
+        </div>
+        <div class="form-field">
+          <label for="footer-email">{ui.formEmail}</label>
+          <input id="footer-email" name="email" type="email" autocomplete="email" required aria-describedby="footer-email-error" />
+          <p class="field-error" id="footer-email-error"></p>
+        </div>
+        <div class="form-field">
+          <label for="footer-type">{ui.formType}</label>
+          <select id="footer-type" name="projectType">
+            <option value="">{ui.formTypeChoose}</option>
+            {categories.map((category) => <option value={category.label[lang]}>{category.label[lang]}</option>)}
+            <option value={ui.formTypeOther}>{ui.formTypeOther}</option>
+          </select>
+        </div>
         <div class="form-field contact-message">
-          <span class="spec">{ui.emailLabel}</span>
-          <a href={mailtoHref} class="btn" style="width: fit-content; margin-top: 0.5rem;">
-            {legal.email}
-          </a>
+          <label for="footer-message">{ui.formMessage}</label>
+          <textarea id="footer-message" name="message" rows="4" required aria-describedby="footer-message-error"></textarea>
+          <p class="field-error" id="footer-message-error"></p>
         </div>
         <p class="form-privacy">
           {lang === "en"
-            ? "Opens your default email client directly — no third-party form service."
-            : "Öffnet direkt dein Standard-E-Mail-Programm – ohne Drittanbieter."}
+            ? "Opens a pre-filled email in your default mail client — no third-party service."
+            : "Erstellt eine vorausgefüllte E-Mail in deinem Standard-E-Mail-Programm – ohne Drittanbieter."}
         </p>
-      </div>
+        <div class="contact-actions">
+          <button type="submit" class="btn">{ui.formSend}</button>
+          <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
   </div>
   <div class="container footer-meta">
@@ -97,3 +132,63 @@ const mailtoHref = `mailto:${legal.email}?subject=${mailSubject}`;
     </nav>
   </div>
 </footer>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+
+  if (form) {
+    const status = form.querySelector<HTMLElement>("#contact-form-status")!;
+    const recipient = form.dataset.email ?? "";
+    const messages = JSON.parse(form.dataset.messages ?? "{}") as Record<string, string>;
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required], textarea[required]")];
+
+    const validate = (field: HTMLInputElement | HTMLTextAreaElement) => {
+      const error = document.getElementById(`${field.id}-error`);
+      const message = field.validity.valueMissing
+        ? messages.required
+        : field.validity.typeMismatch
+          ? messages.email
+          : "";
+      field.setAttribute("aria-invalid", String(Boolean(message)));
+      if (error) error.textContent = message;
+      return !message;
+    };
+
+    fields.forEach((field) =>
+      field.addEventListener("blur", () => {
+        if (field.value || field.getAttribute("aria-invalid") === "true") validate(field);
+      }),
+    );
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const invalid = fields.filter((field) => !validate(field));
+      if (invalid.length > 0) {
+        status.textContent = messages.invalid;
+        invalid[0].focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get("name") ?? "").trim();
+      const email = String(data.get("email") ?? "").trim();
+      const projectType = String(data.get("projectType") ?? "").trim();
+      const message = String(data.get("message") ?? "").trim();
+
+      const subject = projectType
+        ? `${messages.subjectPrefix}: ${projectType}`
+        : messages.subjectPrefix;
+      const bodyLines = [
+        `Name: ${name}`,
+        `E-Mail: ${email}`,
+        projectType ? `Projektart: ${projectType}` : "",
+        "",
+        message,
+      ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""));
+
+      const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\r\n"))}`;
+      status.textContent = messages.opened;
+      window.location.href = mailtoUrl;
+    });
+  }
+</script>

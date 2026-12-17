@@ -67,51 +67,18 @@
   display: block;
 }
 
-/* ---------- Subtle Scroll Effects (GPU-only, respects reduced motion) ---------- */
+/* ---------- Subtle Scroll Effects (cross-browser, GPU-only, respects reduced motion) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* 1. Hero stack mini-parallax (desktop & gentler on mobile) */
-  @supports (animation-timeline: scroll()) {
-    @keyframes heroStackBack1 {
-      from { transform: translateY(0) rotate(-6deg); }
-      to   { transform: translateY(26px) rotate(-8deg); }
-    }
-    @keyframes heroStackBack2 {
-      from { transform: translateY(0) rotate(5deg); }
-      to   { transform: translateY(18px) rotate(7deg); }
-    }
-
-    .hero-stack-1 {
-      animation: heroStackBack1 linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 550px;
-    }
-
-    .hero-stack-2 {
-      animation: heroStackBack2 linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 550px;
-    }
-
-    /* 2. Gentle column parallax on middle highlight card (desktop only; mobile is a horizontal swipe row) */
-    @media (min-width: 820px) {
-      @keyframes trioMiddleParallax {
-        from { translate: 0 18px; }
-        to   { translate: 0 -18px; }
-      }
-
-      .work-grid-trio .project-card:nth-child(2) {
-        animation: trioMiddleParallax linear both;
-        animation-timeline: view();
-        animation-range: entry 0% exit 100%;
-      }
-    }
+  .hero-stack-1,
+  .hero-stack-2 {
+    will-change: transform;
   }
 
-  /* 3. Snappy scroll-reveal (desktop & mobile) */
+  /* Snappy scroll-reveal (desktop & mobile) */
   .scroll-reveal {
     opacity: 0;
-    translate: 0 14px;
-    transition: opacity 0.38s ease-out, translate 0.38s ease-out;
+    translate: 0 24px;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .scroll-reveal.is-visible {

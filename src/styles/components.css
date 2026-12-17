@@ -92,25 +92,25 @@
     translate: none;
   }
 
-  .client-wall.scroll-reveal .client-tile {
+  .client-wall.scroll-reveal > li {
     opacity: 0;
-    translate: 0 10px;
-    transition: opacity 0.38s ease-out, translate 0.38s ease-out;
+    translate: 0 16px;
+    transition: opacity 0.42s ease-out, translate 0.42s ease-out;
   }
 
-  .client-wall.scroll-reveal.is-visible .client-tile {
+  .client-wall.scroll-reveal.is-visible > li {
     opacity: 1;
     translate: 0 0;
   }
 
-  .client-wall.scroll-reveal.is-visible .client-tile:nth-child(2) { transition-delay: 55ms; }
-  .client-wall.scroll-reveal.is-visible .client-tile:nth-child(3) { transition-delay: 110ms; }
-  .client-wall.scroll-reveal.is-visible .client-tile:nth-child(4) { transition-delay: 165ms; }
-  .client-wall.scroll-reveal.is-visible .client-tile:nth-child(5) { transition-delay: 220ms; }
-  .client-wall.scroll-reveal.is-visible .client-tile:nth-child(6) { transition-delay: 275ms; }
-  .client-wall.scroll-reveal.is-visible .client-tile:nth-child(7) { transition-delay: 330ms; }
-  .client-wall.scroll-reveal.is-visible .client-tile:nth-child(8) { transition-delay: 385ms; }
-  .client-wall.scroll-reveal.is-visible .client-tile:nth-child(9) { transition-delay: 440ms; }
-  .client-wall.scroll-reveal.is-visible .client-tile:nth-child(10) { transition-delay: 495ms; }
+  .client-wall.scroll-reveal.is-visible > li:nth-child(2) { transition-delay: 80ms; }
+  .client-wall.scroll-reveal.is-visible > li:nth-child(3) { transition-delay: 160ms; }
+  .client-wall.scroll-reveal.is-visible > li:nth-child(4) { transition-delay: 240ms; }
+  .client-wall.scroll-reveal.is-visible > li:nth-child(5) { transition-delay: 320ms; }
+  .client-wall.scroll-reveal.is-visible > li:nth-child(6) { transition-delay: 400ms; }
+  .client-wall.scroll-reveal.is-visible > li:nth-child(7) { transition-delay: 480ms; }
+  .client-wall.scroll-reveal.is-visible > li:nth-child(8) { transition-delay: 560ms; }
+  .client-wall.scroll-reveal.is-visible > li:nth-child(9) { transition-delay: 640ms; }
+  .client-wall.scroll-reveal.is-visible > li:nth-child(10) { transition-delay: 720ms; }
 }
 

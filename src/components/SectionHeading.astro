@@ -12,7 +12,6 @@ const { id, number, kicker, title, text } = Astro.props;
 ---
 
 <div class:list={["section-heading", { "section-heading-split": text }]}>
-  {number && <span class="section-numeral" aria-hidden="true">{number}</span>}
   <div class="section-heading-copy">
     <p class="section-label">{kicker}</p>
     <h2 id={id}>{title}</h2>

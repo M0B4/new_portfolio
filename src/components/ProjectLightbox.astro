@@ -51,6 +51,7 @@ const ui = t(lang);
         </p>
         <h2 id="lightbox-title" class="lightbox-title" data-lightbox-title></h2>
         <p class="lightbox-summary" data-lightbox-summary></p>
+        <p class="spec lightbox-specs" data-lightbox-specs hidden></p>
         <div class="lightbox-thumbs" data-lightbox-thumbs hidden></div>
       </div>
     </div>
@@ -64,6 +65,7 @@ const ui = t(lang);
     const img = dialog.querySelector<HTMLImageElement>("[data-lightbox-image]")!;
     const titleEl = dialog.querySelector<HTMLElement>("[data-lightbox-title]")!;
     const summaryEl = dialog.querySelector<HTMLElement>("[data-lightbox-summary]")!;
+    const specsEl = dialog.querySelector<HTMLElement>("[data-lightbox-specs]")!;
     const clientEl = dialog.querySelector<HTMLAnchorElement>("[data-lightbox-client]")!;
     const categoryEl = dialog.querySelector<HTMLAnchorElement>("[data-lightbox-category]")!;
     const yearEl = dialog.querySelector<HTMLElement>("[data-lightbox-year]")!;
@@ -105,6 +107,8 @@ const ui = t(lang);
       titleEl.textContent = d.lightboxTitle ?? "";
       summaryEl.textContent = d.lightboxSummary ?? "";
       summaryEl.hidden = !d.lightboxSummary;
+      specsEl.textContent = d.lightboxSpecs ?? "";
+      specsEl.hidden = !d.lightboxSpecs;
 
       thumbsEl.innerHTML = "";
       const gallery = d.lightboxGallery

@@ -40,6 +40,7 @@ const lightboxGallery =
 const fullTitle = pick(lang, project.title, project.titleEn);
 const shortTitle = pick(lang, project.shortTitle, project.shortTitleEn);
 const summary = pick(lang, project.summary, project.summaryEn);
+const specs = pick(lang, project.specs, project.specsEn);
 const meta = [project.clientProfile.label, categoryLabel, project.year].filter(Boolean).join(" / ");
 ---
 
@@ -63,6 +64,7 @@ const meta = [project.clientProfile.label, categoryLabel, project.year].filter(B
     data-lightbox-alt={project.alt}
     data-lightbox-title={fullTitle}
     data-lightbox-summary={summary}
+    data-lightbox-specs={specs}
     data-lightbox-year={project.year}
     data-lightbox-client-label={project.clientProfile.label}
     data-lightbox-client-href={clientPath(lang, project.clientProfile.slug)}

@@ -24,6 +24,8 @@ const projects = defineCollection({
       titleEn: optionalText,
       shortTitleEn: optionalText,
       summaryEn: optionalText,
+      specs: optionalText,
+      specsEn: optionalText,
       order: z.number().default(100),
     }),
 });
@@ -38,6 +40,8 @@ const clients = defineCollection({
       summary: optionalText,
       introEn: optionalText,
       summaryEn: optionalText,
+      specs: optionalText,
+      specsEn: optionalText,
       order: z.number().default(100),
     }),
 });

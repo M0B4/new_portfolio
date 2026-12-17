@@ -3,6 +3,11 @@ client: wacken-open-air
 category: various
 year: '2026'
 previewImage: ../../assets/projects/wacken-the-pit-welcome-package/previewImage.webp
+gallery:
+  - ../../assets/projects/wacken-the-pit-welcome-package/detail-1.webp
+  - ../../assets/projects/wacken-the-pit-welcome-package/detail-2.webp
+  - ../../assets/projects/wacken-the-pit-welcome-package/detail-3.webp
+  - ../../assets/projects/wacken-the-pit-welcome-package/detail-4.webp
 alt: "Welcome Package für The Pit beim Wacken Open Air mit Magnetbox, Booklet, Bandana, Flachmann, Lanyard, Plektrum und Ticket-Magnet"
 summary: "Welcome Package & Booklet"
 summaryEn: "Welcome package & booklet"

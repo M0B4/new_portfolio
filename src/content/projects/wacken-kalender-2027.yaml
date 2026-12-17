@@ -3,6 +3,10 @@ client: wacken-open-air
 category: various
 year: '2026'
 previewImage: ../../assets/projects/wacken-kalender-2027/previewImage.webp
+gallery:
+  - ../../assets/projects/wacken-kalender-2027/detail-1.webp
+  - ../../assets/projects/wacken-kalender-2027/detail-2.webp
+  - ../../assets/projects/wacken-kalender-2027/detail-3.webp
 alt: "Wacken Open Air Wandkalender im A3-Format und Tischkalender im A5-Format mit Festival-Fotografie und Kalendarium"
 summary: "Wand- & Tischkalender"
 summaryEn: "Wall & desk calendar"

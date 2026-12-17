@@ -51,6 +51,7 @@ const ui = t(lang);
         </p>
         <h2 id="lightbox-title" class="lightbox-title" data-lightbox-title></h2>
         <p class="lightbox-summary" data-lightbox-summary></p>
+        <div class="lightbox-thumbs" data-lightbox-thumbs hidden></div>
       </div>
     </div>
   </div>
@@ -67,6 +68,7 @@ const ui = t(lang);
     const categoryEl = dialog.querySelector<HTMLAnchorElement>("[data-lightbox-category]")!;
     const yearEl = dialog.querySelector<HTMLElement>("[data-lightbox-year]")!;
     const counterEl = dialog.querySelector<HTMLElement>("[data-lightbox-counter]")!;
+    const thumbsEl = dialog.querySelector<HTMLElement>("[data-lightbox-thumbs]")!;
     const prevBtn = dialog.querySelector<HTMLButtonElement>("[data-lightbox-prev]")!;
     const nextBtn = dialog.querySelector<HTMLButtonElement>("[data-lightbox-next]")!;
     const closeBtn = dialog.querySelector<HTMLButtonElement>("[data-lightbox-close]")!;
@@ -103,6 +105,36 @@ const ui = t(lang);
       titleEl.textContent = d.lightboxTitle ?? "";
       summaryEl.textContent = d.lightboxSummary ?? "";
       summaryEl.hidden = !d.lightboxSummary;
+
+      thumbsEl.innerHTML = "";
+      const gallery = d.lightboxGallery
+        ? (JSON.parse(d.lightboxGallery) as Array<{ src: string; width: number; height: number; transparent?: boolean }>)
+        : [];
+      if (gallery.length > 1) {
+        thumbsEl.hidden = false;
+        gallery.forEach((slide, slideIdx) => {
+          const thumbBtn = document.createElement("button");
+          thumbBtn.type = "button";
+          thumbBtn.className = "lightbox-thumb" + (slideIdx === 0 ? " is-active" : "");
+          thumbBtn.setAttribute("aria-label", `${d.lightboxTitle ?? "Bild"} (${slideIdx + 1}/${gallery.length})`);
+          const thumbImg = document.createElement("img");
+          thumbImg.src = slide.src;
+          thumbImg.alt = "";
+          thumbImg.decoding = "async";
+          thumbBtn.appendChild(thumbImg);
+          thumbBtn.addEventListener("click", () => {
+            img.src = slide.src;
+            img.width = slide.width;
+            img.height = slide.height;
+            img.classList.toggle("is-cutout", Boolean(slide.transparent));
+            thumbsEl.querySelectorAll(".lightbox-thumb").forEach((el) => el.classList.remove("is-active"));
+            thumbBtn.classList.add("is-active");
+          });
+          thumbsEl.appendChild(thumbBtn);
+        });
+      } else {
+        thumbsEl.hidden = true;
+      }
 
       clientEl.textContent = d.lightboxClientLabel ?? "";
       clientEl.href = d.lightboxClientHref ?? "#";

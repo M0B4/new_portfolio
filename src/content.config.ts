@@ -16,6 +16,7 @@ const projects = defineCollection({
       category: projectCategory,
       year: z.string(),
       previewImage: image(),
+      gallery: z.array(image()).default([]),
       alt: optionalText,
       summary: z.string(),
       featured: z.boolean().default(false),

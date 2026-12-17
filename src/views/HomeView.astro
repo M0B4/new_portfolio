@@ -67,9 +67,13 @@ const stackImages = await Promise.all(
 const heroKicker = pick(lang, settings.heroKickerDe || "Grafikdesign · Poster · Merch · 3D-Druck", settings.heroKickerEn || "Graphic design · Posters · Merch · 3D printing");
 const heroTitle = pick(
   lang,
-  settings.heroTitleDe || "Poster, Merch und Artwork für Festivals, Bands und die Metal-Szene.",
-  settings.heroTitleEn || "Posters, merch and artwork for festivals, bands and the metal scene.",
+  settings.heroTitleDe || "Merch, Poster und Print-Welten für Festivals, Bands und die Metal-Szene.",
+  settings.heroTitleEn || "Merch, posters and print worlds for festivals, bands and the metal scene.",
 );
+const splitToken = lang === "en" ? " for " : " für ";
+const splitIndex = heroTitle.indexOf(splitToken);
+const heroTitleLead = splitIndex > 0 ? heroTitle.slice(0, splitIndex) : heroTitle;
+const heroTitleMuted = splitIndex > 0 ? heroTitle.slice(splitIndex) : "";
 const heroText = pick(
   lang,
   settings.heroTextDe ||
@@ -111,7 +115,9 @@ const structuredData = [
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="section-label">{heroKicker}</p>
-          <h1 id="hero-title" class="hero-title">{heroTitle}</h1>
+          <h1 id="hero-title" class="hero-title">
+            {heroTitleLead}{heroTitleMuted && <span class="hero-title-muted">{heroTitleMuted}</span>}
+          </h1>
           <p class="hero-text">{heroText}</p>
           <div class="hero-actions">
             <a class="btn" href="#contact">{ui.heroCtaPrimary}</a>

@@ -3,9 +3,11 @@ client: metal-im-dorf
 category: poster
 year: '2025'
 previewImage: ../../assets/projects/metal-im-dorf-tanzmetall/previewImage.webp
-alt: "Schwarzes Poster der Rammstein-Tributeband Tanzmetall mit roten Lichtstrahlen über der Gemeindeschänke als Strichzeichnung, 22.11.25"
-summary: "Eventposter"
-summaryEn: "Event poster"
+alt: "Schwarzes Motiv der Rammstein-Tributeband Tanzmetall mit roten Lichtstrahlen über der Gemeindeschänke als Strichzeichnung, 22.11.2025."
+summary: Eventposter
+summaryEn: Event poster
 featured: false
 shortTitle: Tanzmetall
 order: 30
+titleEn: Metal im Dorf Tanzmetall
+shortTitleEn: Tanzmetall

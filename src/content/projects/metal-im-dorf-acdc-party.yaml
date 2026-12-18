@@ -3,9 +3,11 @@ client: metal-im-dorf
 category: poster
 year: '2023'
 previewImage: ../../assets/projects/metal-im-dorf-acdc-party/previewImage.webp
-alt: "Dunkles Poster der AC/DC Party mit rot leuchtendem Jack-Schriftzug im Neon-Look und Headless Cross, 14.10.23 in der Gemeindeschänke Langula"
-summary: "Eventposter"
-summaryEn: "Event poster"
+alt: "Dunkles Motiv mit rot leuchtendem Jack-Schriftzug im Neon-Look und Headless Cross, 14.10.2023 in der Gemeindeschänke Langula."
+summary: Eventposter
+summaryEn: Event poster
 featured: false
 shortTitle: AC/DC Party
 order: 21
+titleEn: Metal im Dorf AC/DC Party
+shortTitleEn: AC/DC Party

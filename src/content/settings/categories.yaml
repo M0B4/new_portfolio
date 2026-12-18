@@ -1,26 +1,30 @@
 poster:
   title: Poster
-  intro: Plakative Motive für Bühne, Club und Festival.
-  introEn: Bold visuals for stages, clubs and festivals.
+  intro: "Plakative Motive für Bühne, Club und Festival."
+  introEn: "Bold visuals for stages, clubs and festivals."
   order: 10
+  titleEn: Posters
 clothing:
   title: Shirts
-  intro: Merchandise, der als Motiv und Produkt funktioniert.
+  intro: "Merchandise, das als Motiv und Produkt funktioniert."
   introEn: Merchandise that works as both artwork and product.
   order: 20
+  titleEn: Shirts
 event:
   title: Eventdesign
   intro: Auftritte mit klarer Hierarchie und Szene-Energie.
   introEn: Event visuals with clear hierarchy and scene energy.
   order: 30
+  titleEn: Event Design
 3d-print:
   title: 3D-Print
   intro: Funktionale Objekte für echte Nutzung.
-  introEn: Functional objects for real use.
+  introEn: Functional objects for real-world use.
   order: 40
+  titleEn: 3D Print
 various:
-  title: Print & Objekte
-  titleEn: Print & Objects
-  intro: Kalender, Packaging, Booklets und Sonderformate zwischen Grafik und Objekt.
-  introEn: Calendars, packaging, booklets and special formats between print and object.
+  title: "Print & Objekte"
+  titleEn: "Print & Objects"
+  intro: "Kalender, Packaging, Booklets und Sonderformate zwischen Grafik und Objekt."
+  introEn: "Calendars, packaging, booklets and special formats between print and object."
   order: 50

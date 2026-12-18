@@ -3,9 +3,11 @@ client: metal-im-dorf
 category: poster
 year: '2024'
 previewImage: ../../assets/projects/metal-im-dorf-iii/previewImage.webp
-alt: "Schwarzes Festivalposter Metal im Dorf III mit rotem Rahmen und Kratzspuren, Bands Wizard, Victim, Mechanic Tyrants und Cobra's Got the Bird"
-summary: "Festivalposter"
-summaryEn: "Festival poster"
+alt: "Schwarzes Motiv mit rotem Rahmen und Kratzspuren; Bands Wizard, Victim, Mechanic Tyrants und Cobra’s Got the Bird."
+summary: Festivalposter
+summaryEn: Festival poster
 featured: false
 shortTitle: Metal im Dorf III
 order: 26
+titleEn: Metal im Dorf III
+shortTitleEn: Metal im Dorf III

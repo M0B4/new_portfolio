@@ -3,9 +3,11 @@ client: metal-im-dorf
 category: poster
 year: '2026'
 previewImage: ../../assets/projects/metal-im-dorf-ugly-earthlings/previewImage.webp
-alt: "Rotes Poster mit Ozzy-Zeichnung für The Ugly Earthlings, a tribute to Black Sabbath, und die Metallica-Coverband Crush, 21.03.26 in Langula"
-summary: "Eventposter"
-summaryEn: "Event poster"
+alt: "Rotes Motiv mit Ozzy-Zeichnung für The Ugly Earthlings (Black-Sabbath-Tribute) und die Metallica-Coverband Crush, 21.03.2026 in Langula."
+summary: Eventposter
+summaryEn: Event poster
 featured: false
 shortTitle: The Ugly Earthlings
 order: 31
+titleEn: Metal im Dorf The Ugly Earthlings
+shortTitleEn: The Ugly Earthlings

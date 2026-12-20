@@ -29,7 +29,7 @@ const structuredData = [
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `${label} – ${OWNER_NAME}`,
+    name: `${label} | ${OWNER_NAME}`,
     description,
     inLanguage: lang,
     url: new URL(alternates[lang], origin).toString(),
@@ -59,7 +59,7 @@ const stats = [ui.projectCount(projects.length), years].filter(Boolean);
 
 <BaseLayout
   lang={lang}
-  title={`${label} – ${OWNER_NAME}`}
+  title={`${label} | ${OWNER_NAME}`}
   description={description}
   image={ogImage}
   alternates={alternates}

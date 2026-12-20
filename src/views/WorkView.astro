@@ -20,7 +20,7 @@ const alternates = { de: workPath("de"), en: workPath("en") };
 // Newest first when browsing everything.
 const sorted = [...projects].sort((a, b) => b.year.localeCompare(a.year) || a.order - b.order);
 const stats = [ui.projectCount(projects.length), yearSpan(projects), ui.clientCount(groups.length)].filter(Boolean);
-const title = `${ui.workPageTitle} – ${OWNER_NAME}`;
+const title = `${ui.workPageTitle} | ${OWNER_NAME}`;
 const ogImage = sorted[0] ? await getAbsoluteImageUrl(sorted[0].previewImage, origin) : undefined;
 
 const structuredData = [
@@ -56,7 +56,7 @@ const structuredData = [
   <Header lang={lang} alternates={alternates} />
 
   <main id="main">
-    <header class="page-hero">
+    <div class="page-hero">
       <div class="container page-hero-inner">
         <nav class="breadcrumb" aria-label={ui.breadcrumb}>
           <ol>
@@ -68,7 +68,7 @@ const structuredData = [
         <h1 class="page-title">{ui.workPageTitle}</h1>
         <p class="page-intro">{ui.workPageText}</p>
       </div>
-    </header>
+    </div>
 
     <section class="section work-section" aria-label={ui.workPageTitle}>
       <div class="container">

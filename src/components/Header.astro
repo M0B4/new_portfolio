@@ -21,7 +21,7 @@ const onWorkPage = normalizedPath === workHref;
 <header class="navbar" id="top">
   <nav class="nav-container" aria-label={ui.navLabel}>
     <a href={home} class="logo">
-      <span class="logo-text">Moritz Barz</span><span class="sr-only"> – {ui.home}</span>
+      <span class="logo-text">Moritz Barz</span><span class="sr-only">: {ui.home}</span>
     </a>
     <ul class="nav-links" id="primary-navigation">
       <li><a href={workHref} aria-current={onWorkPage ? "page" : undefined}>{ui.navWork}</a></li>
@@ -31,7 +31,7 @@ const onWorkPage = normalizedPath === workHref;
     </ul>
     <div class="nav-actions">
       <a class="nav-toggle" href={languageHref} hreflang={otherLang} lang={otherLang}>
-        {otherLang.toUpperCase()}<span class="sr-only"> – {ui.switchLanguage}</span>
+        {otherLang.toUpperCase()}<span class="sr-only">: {ui.switchLanguage}</span>
       </a>
       <button
         class="nav-toggle nav-toggle-icon"

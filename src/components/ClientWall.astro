@@ -23,7 +23,7 @@ const shapeOf = (stop: ClientGroup) => {
   {
     stops.map((stop) => (
       <li>
-        <a class="client-tile" href={clientPath(lang, stop.profile.slug)} data-shape={shapeOf(stop)}>
+        <a class="client-tile" href={clientPath(lang, stop.profile.slug)} data-shape={shapeOf(stop)} aria-label={ui.viewWorkFor(stop.profile.label)}>
           <span class="client-sticker" aria-hidden="true" />
           {stop.profile.logo ? (
             <ClientLogo class="client-tile-logo" profile={stop.profile} height={180} />

@@ -237,9 +237,18 @@ const settingsCss = `:root{--texture-opacity:${textureOpacity};}`;
         updateParallax();
 
         if ("IntersectionObserver" in window) {
-          const targets = document.querySelectorAll<HTMLElement>(
+          const targets = [...document.querySelectorAll<HTMLElement>(
             ".section-heading, .work-grid-grid .project-card, .client-wall, .profile-copy, .profile-photo",
-          );
+          )];
+          const revealVisible = () => {
+            targets.forEach((el) => {
+              if (!el.classList.contains("scroll-reveal") || el.classList.contains("is-visible")) return;
+              const rect = el.getBoundingClientRect();
+              if (rect.top < window.innerHeight * 0.98) {
+                el.classList.add("is-visible");
+              }
+            });
+          };
           const io = new IntersectionObserver(
             (entries) => {
               entries.forEach((entry) => {
@@ -249,14 +258,16 @@ const settingsCss = `:root{--texture-opacity:${textureOpacity};}`;
                 }
               });
             },
-            { rootMargin: "0px 0px -6% 0px", threshold: 0.02 },
+            { rootMargin: "0px 0px -2% 0px", threshold: 0.01 },
           );
           targets.forEach((el) => {
             const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.92) return;
+            if (rect.top < window.innerHeight * 0.96) return;
             el.classList.add("scroll-reveal");
             io.observe(el);
           });
+          window.addEventListener("scroll", revealVisible, { passive: true });
+          window.addEventListener("resize", revealVisible, { passive: true });
         }
       }
     </script>

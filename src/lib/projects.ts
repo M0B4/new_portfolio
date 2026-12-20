@@ -13,8 +13,11 @@ export type PortfolioProject = {
   category: ProjectCategory;
   summary: string;
   summaryEn?: string;
+  specs?: string;
+  specsEn?: string;
   year: string;
   previewImage: ImageMetadata;
+  gallery: ImageMetadata[];
   alt: string;
   order: number;
   featured: boolean;
@@ -37,8 +40,11 @@ export const loadProjects = async (clients: ClientProfile[]): Promise<PortfolioP
         category: data.category,
         summary: data.summary,
         summaryEn: data.summaryEn,
+        specs: data.specs,
+        specsEn: data.specsEn,
         year: data.year,
         previewImage: data.previewImage,
+        gallery: data.gallery ?? [],
         alt: data.alt ?? data.title,
         order: data.order,
         featured: data.featured,

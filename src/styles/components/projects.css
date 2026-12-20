@@ -141,12 +141,14 @@
 }
 
 .card-title {
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-  font-stretch: 125%;
+  font-size: clamp(0.92rem, 1.5vw, 1.2rem);
+  font-stretch: 115%;
   font-weight: 900;
   letter-spacing: 0;
   text-transform: uppercase;
   line-height: 1.15;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .card-summary {

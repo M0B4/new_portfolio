@@ -47,7 +47,7 @@ export const getLightboxImage = async (image: ImageMetadata, maxWidth = 1600, qu
   };
 };
 
-/** Absolute JPEG URL of a single large rendition – social platforms handle JPEG most reliably. */
+/** Absolute JPEG URL of a single large rendition, since social platforms handle JPEG most reliably. */
 export const getAbsoluteImageUrl = async (image: ImageMetadata, origin: string | URL, width = 1200) => {
   const result = await getImage({ src: image, width: Math.min(width, image.width), format: "jpg" });
   return new URL(result.src, origin).toString();
